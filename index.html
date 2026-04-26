@@ -1,0 +1,463 @@
+
+<style>
+:root{
+  --page-bg:#f6f4ef;
+  --surface:#ffffff;
+  --surface-soft:#faf8f3;
+  --ink:#191816;
+  --muted:#5f5b53;
+  --subtle:#8b857a;
+  --line:#ded8ce;
+  --line-soft:#ece7df;
+  --teal:#138a68;
+  --teal-soft:#e4f5ef;
+  --amber:#b66d13;
+  --amber-soft:#fbefd9;
+  --violet:#5b50c4;
+  --violet-soft:#efedff;
+  --blue:#2468a5;
+  --blue-soft:#e8f2fb;
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:24px;
+  --shadow:0 18px 45px rgba(38,31,20,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--page-bg);scroll-behavior:smooth}
+body{margin:0;background:var(--page-bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.nl{width:min(100%,820px);margin:32px auto;padding:0 28px 32px;background:var(--surface);border:1px solid var(--line-soft);border-radius:28px;box-shadow:var(--shadow)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+.cover{position:relative;overflow:hidden;margin:0 -28px;padding:46px 44px 38px;border-radius:28px 28px 0 0;background:linear-gradient(135deg,#fffdf8 0%,#f6f0ff 47%,#eaf8f2 100%);border-bottom:1px solid var(--line-soft)}
+.cover:before{content:"";position:absolute;right:-90px;top:-110px;width:270px;height:270px;border-radius:50%;background:rgba(91,80,196,.13)}
+.cover:after{content:"";position:absolute;left:-110px;bottom:-150px;width:260px;height:260px;border-radius:50%;background:rgba(19,138,104,.12)}
+.cover>*{position:relative;z-index:1}
+.cover-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.cover-pub{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.cover-pill{font-size:12px;font-weight:650;color:var(--muted);background:rgba(255,255,255,.72);border:1px solid rgba(222,216,206,.85);padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(31,28,24,.05)}
+.cover-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--teal);margin-bottom:13px;text-transform:uppercase}
+.cover-kicker:before{content:"";width:28px;height:2px;border-radius:999px;background:var(--teal)}
+.cover-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,6vw,58px);font-weight:700;line-height:1.02;letter-spacing:-.045em;color:var(--ink);margin-bottom:18px;max-width:720px}
+.cover-deck{font-size:18px;line-height:1.72;color:var(--muted);max-width:680px;margin-bottom:24px}
+.cover-byline{font-size:13px;color:var(--subtle);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cover-byline span span{color:var(--ink);font-weight:700}
+
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:32px 0 0;background:transparent;border:0;overflow:visible}
+.toc-item{position:relative;background:rgba(255,255,255,.75);padding:20px;border:1px solid rgba(222,216,206,.85);border-radius:18px;box-shadow:0 12px 26px rgba(42,36,26,.06);transition:transform .18s ease,box-shadow .18s ease}
+.toc-item:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(42,36,26,.09)}
+.toc-num{font-size:10px;font-weight:800;letter-spacing:.12em;margin-bottom:8px;text-transform:uppercase}
+.toc-num.h{color:#085041}.toc-num.f{color:#704005}.toc-num.t{color:#3C3489}
+.toc-name{font-size:15px;font-weight:800;color:var(--ink);line-height:1.25;margin-bottom:6px}
+.toc-detail{font-size:12px;color:var(--muted);line-height:1.55}
+.toc-bar{height:4px;margin:-20px -20px 16px;border-radius:18px 18px 0 0}
+.toc-bar.h{background:var(--teal)}.toc-bar.f{background:var(--amber)}.toc-bar.t{background:var(--violet)}
+
+.intro-wrap{margin:34px 0;padding:26px 28px;background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:var(--radius-lg)}
+.intro-wrap p{font-size:16px;line-height:1.85;color:var(--ink)}
+.intro-wrap p+p{margin-top:1rem}
+
+.sec-sep{display:flex;align-items:center;gap:16px;margin:48px 0 26px}
+.sep-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.sep-chip{font-size:11px;font-weight:850;letter-spacing:.14em;padding:8px 16px;border-radius:999px;white-space:nowrap;text-transform:uppercase}
+.chip-h{background:var(--teal-soft);color:#085041}.chip-f{background:var(--amber-soft);color:#704005}.chip-t{background:var(--violet-soft);color:#3C3489}.chip-end{background:var(--surface-soft);color:var(--muted);border:1px solid var(--line)}
+
+.sec-intro{margin-bottom:24px}
+.sec-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--subtle);margin-bottom:9px;text-transform:uppercase}
+.sec-h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,40px);font-weight:700;color:var(--ink);line-height:1.12;letter-spacing:-.025em;margin-bottom:12px}
+.sec-standfirst{font-size:16px;line-height:1.75;color:var(--muted);padding:16px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;background:var(--surface-soft)}
+.sf-h{border-left:4px solid var(--teal)}.sf-f{border-left:4px solid var(--amber)}.sf-t{border-left:4px solid var(--violet)}
+
+.stats,.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 28px}
+.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat,.kpi{position:relative;padding:20px;background:linear-gradient(180deg,#fff,var(--surface-soft));border:1px solid var(--line-soft);border-radius:var(--radius-md);box-shadow:0 12px 28px rgba(38,31,20,.04)}
+.stat-val,.kpi-val{font-family:Georgia,"Times New Roman",serif;font-size:34px;font-weight:700;color:var(--ink);line-height:1;margin-bottom:10px;letter-spacing:-.03em}
+.kpi-val{font-size:38px}
+.stat-label,.kpi-label{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:8px}
+.stat-src{font-size:11px;color:var(--subtle);line-height:1.45;border-top:1px solid var(--line-soft);padding-top:9px;margin-top:10px}
+
+.prose{font-size:16px;line-height:1.9;color:var(--ink)}
+.prose p{margin-bottom:1.15rem}.prose p:last-child{margin-bottom:0}
+
+.spotlight{margin:30px 0;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line-soft);box-shadow:0 18px 38px rgba(38,31,20,.06)}
+.spotlight-head{padding:12px 20px;display:flex;align-items:center;gap:10px}
+.spotlight-head.h{background:var(--teal-soft)}.spotlight-head.f{background:var(--amber-soft)}.spotlight-head.t{background:var(--violet-soft)}
+.spot-label{font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}.spot-label.h{color:#085041}.spot-label.f{color:#704005}.spot-label.t{color:#3C3489}
+.spot-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.spot-dot.h{background:var(--teal)}.spot-dot.f{background:var(--amber)}.spot-dot.t{background:var(--violet)}
+.spotlight-body{padding:22px;background:var(--surface);border-top:1px solid var(--line-soft);border-radius:0}
+.spot-title{font-size:17px;font-weight:850;color:var(--ink);margin-bottom:9px;line-height:1.35}
+.spot-text{font-size:15px;line-height:1.8;color:var(--muted)}
+
+.co-table{margin:30px 0;border:1px solid var(--line-soft);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);box-shadow:0 12px 28px rgba(38,31,20,.04)}
+.co-thead{padding:12px 18px;background:var(--surface-soft);border-bottom:1px solid var(--line-soft)}
+.co-thead-label{font-size:11px;font-weight:850;letter-spacing:.13em;color:var(--subtle);text-transform:uppercase}
+.co-row{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:18px;border-bottom:1px solid var(--line-soft)}
+.co-row:last-child{border-bottom:none}
+.avatar{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:850;letter-spacing:.02em;flex-shrink:0}
+.av-teal{background:var(--teal-soft);color:#085041}.av-amber{background:var(--amber-soft);color:#704005}.av-purple{background:var(--violet-soft);color:#3C3489}.av-blue{background:var(--blue-soft);color:var(--blue)}
+.co-title{font-size:14px;font-weight:850;color:var(--ink);margin-bottom:4px;line-height:1.4}.co-desc{font-size:13px;color:var(--muted);line-height:1.65}
+
+.chart-section{margin:36px 0;padding:22px;background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:var(--radius-lg)}
+.chart-head{font-size:12px;font-weight:850;letter-spacing:.1em;color:var(--muted);margin-bottom:14px;text-transform:uppercase}
+.chart-legend{display:flex;gap:18px;margin-bottom:16px;flex-wrap:wrap}.leg-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}.leg-sq{width:11px;height:11px;border-radius:3px}
+
+.conclusion{margin-top:8px;padding:30px;border:1px solid var(--line-soft);border-radius:var(--radius-lg);background:linear-gradient(135deg,#fff 0%,#fbfaf6 100%);box-shadow:0 16px 36px rgba(38,31,20,.05)}
+.concl-eyebrow{font-size:11px;font-weight:850;letter-spacing:.14em;color:var(--subtle);margin-bottom:10px;text-transform:uppercase}
+.concl-h3{font-family:Georgia,"Times New Roman",serif;font-size:28px;font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.2;letter-spacing:-.02em}.concl-body{font-size:16px;line-height:1.85;color:var(--muted)}.concl-body p{margin-bottom:1rem}.concl-body p:last-child{margin-bottom:0}.concl-pull{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.65;color:var(--ink);border-left:4px solid var(--violet);padding:10px 0 10px 18px;margin:1.35rem 0;background:linear-gradient(90deg,var(--violet-soft),transparent)}
+
+.footer{margin:44px -28px -32px;padding:22px 44px 28px;border-top:1px solid var(--line-soft);background:#fbfaf6;border-radius:0 0 28px 28px}.footer-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:8px}.footer-name{font-size:14px;font-weight:850;color:var(--ink)}.footer-meta{font-size:12px;color:var(--subtle)}.footer-sources{font-size:11px;color:var(--subtle);line-height:1.75}
+
+@media (max-width:760px){
+  .nl{margin:0;border-radius:0;padding:0 18px 28px;border-left:0;border-right:0}.cover{margin:0 -18px;padding:34px 22px 30px;border-radius:0}.cover-h1{font-size:38px}.cover-deck{font-size:16px}.toc,.stats,.kpi-grid{grid-template-columns:1fr}.cover-meta{align-items:flex-start}.cover-byline{gap:8px}.sec-sep{margin:38px 0 22px}.sep-chip{font-size:10px;padding:7px 11px}.footer{margin:38px -18px -28px;padding:20px 22px 26px;border-radius:0}.chart-section{padding:18px}.co-row{grid-template-columns:40px 1fr;padding:16px}.avatar{width:36px;height:36px}.conclusion{padding:22px}.intro-wrap{padding:22px}
+}
+@media print{body,.nl{background:#fff}.nl{box-shadow:none;border:0;margin:0;width:100%;max-width:none}.toc-item,.stat,.kpi,.spotlight,.co-table,.conclusion{box-shadow:none}.cover{break-inside:avoid}.spotlight,.co-table,.chart-section,.conclusion{break-inside:avoid}}
+</style>
+
+<h2 class="sr-only">AI Industry Dispatch Issue 12 — April 2026 newsletter covering AI developments in healthcare, financial services, and enterprise technology.</h2>
+
+<div class="nl">
+
+  <div class="cover">
+    <div class="cover-meta">
+      <span class="cover-pub">AI INDUSTRY DISPATCH</span>
+      <span class="cover-pill">Issue 12 &nbsp;·&nbsp; April 26, 2026</span>
+    </div>
+    <div class="cover-kicker">MONTHLY BRIEFING</div>
+    <h1 class="cover-h1">The machines are getting to work: AI enters its execution era</h1>
+    <p class="cover-deck">AI stopped being something companies experiment with — and started being something they run on. Here's what that shift looks like across healthcare, finance, and enterprise technology, and why it matters whether you're a patient, an investor, or just someone who uses software.</p>
+    <div class="cover-byline">
+      <span>By <span>AI Industry Dispatch Editorial</span></span>
+      <span>·</span>
+      <span>8 min read</span>
+      <span>·</span>
+      <span>3 industries</span>
+    </div>
+    <div class="toc">
+      <div class="toc-item">
+        <div class="toc-bar h"></div>
+        <div class="toc-num h">01 · HEALTHCARE</div>
+        <div class="toc-name">From paperwork to patients</div>
+        <div class="toc-detail">ChatGPT Health · Eli Lilly · AI drug discovery</div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-bar f"></div>
+        <div class="toc-num f">02 · FINANCIAL SERVICES</div>
+        <div class="toc-name">The analyst who never sleeps</div>
+        <div class="toc-detail">Oracle agents · Google Deep Research · Hiro</div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-bar t"></div>
+        <div class="toc-num t">03 · ENTERPRISE TECH</div>
+        <div class="toc-name">The infrastructure race</div>
+        <div class="toc-detail">GPT-5.5 · Gemini 3.1 · Agentic AI · App boom</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-wrap">
+    <p>If 2024 was the year of AI hype and 2025 was the year of cautious pilots, 2026 is shaping up to be the year AI actually runs the meeting. Across industries, AI tools are no longer assistants sitting in the corner waiting to be asked a question. They are agents — systems that plan, decide, and act, often without waiting for a human to press a button.</p>
+    <p>This issue focuses on three industries where that shift is most visible right now. We look at real products launched in the past 30 days, what they change about how work gets done, and — just as importantly — what risks and open questions remain.</p>
+  </div>
+
+  <div class="sec-sep">
+    <div class="sep-line"></div>
+    <span class="sep-chip chip-h">01 · HEALTHCARE</span>
+    <div class="sep-line"></div>
+  </div>
+
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Industry in focus</div>
+    <h2 class="sec-h2">From paperwork to patients</h2>
+    <p class="sec-standfirst sf-h">AI is solving healthcare's most human problem first — giving clinicians back the time they spend staring at screens instead of looking at the person in front of them.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val">75%</div>
+      <div class="stat-label">US health systems now using at least one AI application</div>
+      <div class="stat-src">Eliciting Insights · Up from 59% in 2025</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">$4B</div>
+      <div class="stat-label">Digital health venture funding in Q1 2026</div>
+      <div class="stat-src">Rock Health · Strongest Q1 since pandemic peak</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">$1B</div>
+      <div class="stat-label">Projected AI cost savings at UnitedHealth in 2026</div>
+      <div class="stat-src">Company projections · HCA expects ~$400M</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Think about the last time you visited a doctor. Chances are they spent at least as much time staring at a screen and typing notes as they did looking at you. That gap between care and documentation is where AI is moving fastest right now — and closing it matters more than it might seem, because physician burnout is one of the biggest threats to the entire healthcare system.</p>
+    <p>A new survey found that three-quarters of American health systems now use at least one AI application, up sharply from 59% just a year ago. The most popular tool by far: ambient listening and clinical note-taking software that quietly transcribes a doctor-patient conversation and auto-generates the medical note afterward. Adoption of this category grew 62% year-over-year.</p>
+  </div>
+
+  <div class="spotlight">
+    <div class="spotlight-head h">
+      <span class="spot-dot h"></span>
+      <span class="spot-label h">PRODUCT SPOTLIGHT · LAUNCHED APRIL 15, 2026</span>
+    </div>
+    <div class="spotlight-body">
+      <div class="spot-title">OpenAI — ChatGPT Health</div>
+      <div class="spot-text">OpenAI released a dedicated health interface that lets users securely connect their medical records, Apple Health data, and wellness apps. It can explain lab results in plain language, help you prepare questions before a doctor's appointment, and summarize care instructions. Over 230 million people already ask ChatGPT health-related questions every week — this formalizes and personalizes that behavior around your actual health data. It is explicitly designed to support, not replace, your healthcare providers.</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>On the research side, Eli Lilly unveiled LillyPod — a pharmaceutical AI supercomputer powered by over 1,000 NVIDIA Blackwell Ultra GPUs capable of training protein models at a scale unimaginable three years ago. AI biotech firms like Iambic and Generate Biomedicines now have multiple AI-designed drug candidates in human clinical trials, targeting ALS and certain cancers.</p>
+    <p>The honest caveat: most patients don't know when AI is making decisions about their care. A growing chorus of healthcare workers — 83% in one poll — says more regulation is needed. The technology is moving faster than the guardrails around it.</p>
+  </div>
+
+  <div class="co-table">
+    <div class="co-thead"><span class="co-thead-label">KEY COMPANIES &amp; PRODUCTS</span></div>
+    <div class="co-row">
+      <div class="avatar av-teal">OAI</div>
+      <div>
+        <div class="co-title">OpenAI — ChatGPT Health</div>
+        <div class="co-desc">Launched April 15, 2026. Connects personal medical records, Apple Health, and wellness apps to provide personalized health guidance. Designed to support, not replace, healthcare providers.</div>
+      </div>
+    </div>
+    <div class="co-row">
+      <div class="avatar av-blue">ELI</div>
+      <div>
+        <div class="co-title">Eli Lilly — LillyPod</div>
+        <div class="co-desc">The world's first pharmaceutical AI supercomputer on NVIDIA DGX B300 systems. Over 9,000 petaflops of AI performance; trains on 700 TB of proprietary genomic data to accelerate drug discovery.</div>
+      </div>
+    </div>
+    <div class="co-row">
+      <div class="avatar av-teal">VRL</div>
+      <div>
+        <div class="co-title">Verily — $300M precision health platform</div>
+        <div class="co-desc">One of Q1 2026's largest digital health rounds. Focuses on AI-integrated chronic disease management and longitudinal health data for personalized care at scale.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep">
+    <div class="sep-line"></div>
+    <span class="sep-chip chip-f">02 · FINANCIAL SERVICES</span>
+    <div class="sep-line"></div>
+  </div>
+
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Industry in focus</div>
+    <h2 class="sec-h2">The analyst who never sleeps</h2>
+    <p class="sec-standfirst sf-f">Finance has always rewarded whoever processes information fastest. This month, two major releases redefined what that looks like — and it is no longer about chatbots.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val">~50%</div>
+      <div class="stat-label">Consumers globally using AI for savings &amp; investment decisions</div>
+      <div class="stat-src">EY Global Financial Services Survey, April 2026</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">12</div>
+      <div class="stat-label">Agentic finance &amp; supply chain apps launched by Oracle</div>
+      <div class="stat-src">Oracle Fusion Cloud · Available April 9, 2026</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">43%</div>
+      <div class="stat-label">Millennials using AI specifically for financial advice</div>
+      <div class="stat-src">EY survey · vs. 14% of Gen Z respondents</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Finance runs on information — whoever processes it fastest, most accurately, and at the greatest scale wins. That has made it one of the most natural homes for AI. And this month, two major releases redefined what AI in finance actually looks like in practice.</p>
+    <p>On April 9th, Oracle launched 12 Fusion Agentic Applications embedded directly into its enterprise cloud platform. These aren't chatbots you ask questions to — they are agents that autonomously handle tasks like reconciling accounts, flagging supply chain disruptions, and processing invoice exceptions, surfacing only the genuinely difficult cases to a human. The goal: free finance teams from the river of repetitive decisions that floods their working hours.</p>
+  </div>
+
+  <div class="spotlight">
+    <div class="spotlight-head f">
+      <span class="spot-dot f"></span>
+      <span class="spot-label f">PRODUCT SPOTLIGHT · LAUNCHED APRIL 21, 2026</span>
+    </div>
+    <div class="spotlight-body">
+      <div class="spot-title">Google — Deep Research &amp; Deep Research Max</div>
+      <div class="spot-text">Built on Gemini 3.1 Pro, these AI research agents can simultaneously search the open web and a company's private data, then synthesize both into a formatted report with native charts. Google is already integrating with FactSet, S&amp;P Global, and PitchBook — the data terminals Wall Street lives on. A hedge fund could point it at their internal deal database and a market data terminal and ask it to build a complete due diligence report. That process used to take analysts days. The agent can potentially produce a near-final draft in hours.</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Nearly half of consumers worldwide now say they turn to AI to guide their savings and investment decisions. This is not the early-adopter fringe anymore. With OpenAI's acquisition of financial planning startup Hiro Finance this month, the push to bring AI-powered financial guidance into everyday consumer products is accelerating.</p>
+    <p>The key tension here is accountability. When an AI makes a bad credit decision or a flawed trade recommendation, figuring out who is responsible — and proving how the decision was made — remains genuinely hard. Regulators are watching closely.</p>
+  </div>
+
+  <div class="co-table">
+    <div class="co-thead"><span class="co-thead-label">KEY COMPANIES &amp; PRODUCTS</span></div>
+    <div class="co-row">
+      <div class="avatar av-amber">ORC</div>
+      <div>
+        <div class="co-title">Oracle — Fusion Agentic Applications</div>
+        <div class="co-desc">12 AI agents embedded in Oracle Fusion Cloud that autonomously handle finance and supply chain workflows. Available April 9, 2026. Route complex exceptions to human judgment.</div>
+      </div>
+    </div>
+    <div class="co-row">
+      <div class="avatar av-blue">GGL</div>
+      <div>
+        <div class="co-title">Google — Deep Research Max</div>
+        <div class="co-desc">Launched April 21, 2026. Merges open web research with private enterprise data, producing native charts and reports. Integrating with FactSet, S&amp;P Global, and PitchBook for financial workflows.</div>
+      </div>
+    </div>
+    <div class="co-row">
+      <div class="avatar av-amber">OAI</div>
+      <div>
+        <div class="co-title">OpenAI — Hiro Finance acquisition</div>
+        <div class="co-desc">Acquired April 2026. Brings specialized financial planning AI talent and technology into OpenAI, likely to enhance tools for investment professionals and enterprise finance users.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep">
+    <div class="sep-line"></div>
+    <span class="sep-chip chip-t">03 · ENTERPRISE TECHNOLOGY</span>
+    <div class="sep-line"></div>
+  </div>
+
+  <div class="sec-intro">
+    <div class="sec-eyebrow">Industry in focus</div>
+    <h2 class="sec-h2">The infrastructure race</h2>
+    <p class="sec-standfirst sf-t">Behind every AI product in healthcare and finance is a layer of models and infrastructure that makes it all run. This month's technology story is about an industry industrializing what it already has.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val">$297B</div>
+      <div class="kpi-label">Global AI venture funding in Q1 2026 — AI absorbed 81% of all VC capital deployed</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">+104%</div>
+      <div class="kpi-label">Year-over-year increase in App Store releases in April 2026, driven by AI coding tools</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">79%</div>
+      <div class="kpi-label">Organizations that now have at least one AI agent deployed in production</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">97M</div>
+      <div class="kpi-label">Installs of Anthropic's Model Context Protocol — the new standard for connecting AI to tools</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>OpenAI released GPT-5.5 this month, positioning it as the foundation for a unified AI super app combining chat, coding, browsing, and research in one interface. Early testers report it can produce academic-quality research papers or complete software projects from minimal prompts. Google's Gemini 3.1 leads on scientific benchmarks, achieving 94.3% on the GPQA Diamond science evaluation — a level that rivals specialist human performance.</p>
+    <p>One of the most surprising data points of the month: new app releases in Apple's App Store are up 104% year-over-year. The working theory is that AI coding tools have lowered the barrier to building so dramatically that a wave of first-time builders is flooding the store. AI didn't kill the app economy. It turbocharged it.</p>
+  </div>
+
+  <div class="spotlight">
+    <div class="spotlight-head t">
+      <span class="spot-dot t"></span>
+      <span class="spot-label t">CONCEPT SPOTLIGHT · WHAT IS AGENTIC AI?</span>
+    </div>
+    <div class="spotlight-body">
+      <div class="spot-title">The shift from chatbot to coworker — explained simply</div>
+      <div class="spot-text">A traditional AI tool responds when you ask it something. An agentic AI sets a goal, breaks it into steps, executes those steps across multiple systems over hours or days, and reports back when done — or when it hits a problem it cannot solve alone. Think of it as the difference between a calculator and an employee. That shift is now happening at scale: 79% of organizations have deployed at least one AI agent in production as of this month.</div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Microsoft announced three new multimodal AI models for text, voice, and image as part of its MAI Superintelligence initiative, priced to undercut competitors. The message from every major lab this month is consistent: AI is no longer a premium experimental service. It is becoming a commodity infrastructure layer — like electricity or cloud storage — that companies will simply expect to be available, reliable, and affordable.</p>
+  </div>
+
+  <div class="co-table">
+    <div class="co-thead"><span class="co-thead-label">KEY COMPANIES &amp; PRODUCTS</span></div>
+    <div class="co-row">
+      <div class="avatar av-purple">OAI</div>
+      <div>
+        <div class="co-title">OpenAI — GPT-5.5</div>
+        <div class="co-desc">Released April 2026. Foundation for a unified AI super app combining chat, coding, research, and browsing. Meaningful advances in reasoning speed and multi-step task completion.</div>
+      </div>
+    </div>
+    <div class="co-row">
+      <div class="avatar av-blue">GGL</div>
+      <div>
+        <div class="co-title">Google DeepMind — Gemini 3.1</div>
+        <div class="co-desc">2-million-token context window with native reasoning across text, image, audio, and video. Achieves 94.3% on GPQA Diamond science benchmark and 77.1% on abstract reasoning.</div>
+      </div>
+    </div>
+    <div class="co-row">
+      <div class="avatar av-purple">MSF</div>
+      <div>
+        <div class="co-title">Microsoft — MAI Superintelligence models</div>
+        <div class="co-desc">Three new in-house foundational models for text, voice, and image generation. Cost-competitive pricing signals Microsoft's intent to build its own AI stack beyond its OpenAI partnership.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-section">
+    <div class="chart-head">AI ADOPTION GROWTH: 2025 vs. 2026 ACROSS INDUSTRIES</div>
+    <div class="chart-legend">
+      <span class="leg-item"><span class="leg-sq" style="background:#B4B2A9"></span>2025 baseline</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#534AB7"></span>2026 current</span>
+    </div>
+    <div style="position:relative;width:100%;height:270px">
+      <canvas id="chart1" role="img" aria-label="Grouped bar chart: health systems using AI rose from 59% to 75%; consumers using AI for investing from 30% to 50%; enterprises with AI agents from 40% to 79%">Health systems: 59% in 2025, 75% in 2026. Consumer investing AI: 30% in 2025, 50% in 2026. Enterprise AI agents: 40% in 2025, 79% in 2026.</canvas>
+    </div>
+  </div>
+
+  <div class="sec-sep">
+    <div class="sep-line"></div>
+    <span class="sep-chip chip-end">CONCLUSION</span>
+    <div class="sep-line"></div>
+  </div>
+
+  <div class="conclusion">
+    <div class="concl-eyebrow">THE BIG PICTURE</div>
+    <h3 class="concl-h3">One thread connects all three industries</h3>
+    <div class="concl-body">
+      <p>Healthcare, financial services, and enterprise technology are each being reshaped by AI this month — but the underlying pattern is the same everywhere. AI has moved from the margins to the middle of how work actually gets done. Doctors are dictating less and listening more. Financial analysts are spending less time gathering information and more time evaluating it. Software developers are shipping faster than at any point in the industry's history.</p>
+      <p class="concl-pull">The technology is extraordinary. The human work of using it wisely has only just begun.</p>
+      <p>But speed without judgment is its own kind of risk. The most consequential stories of April 2026 are not just about what AI can do — they are about the harder, less glamorous work of figuring out who is responsible when it goes wrong, how patients find out when AI is involved in their care, and whether the guardrails can keep pace with models that are being released seemingly every week.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-top">
+      <span class="footer-name">AI Industry Dispatch</span>
+      <span class="footer-meta">Issue 12 &nbsp;·&nbsp; April 26, 2026 &nbsp;·&nbsp; Vista, California</span>
+    </div>
+    <div class="footer-sources">Sources: Healthcare Dive · Fierce Healthcare · OpenAI (ChatGPT Health) · NVIDIA State of AI in Healthcare · Eliciting Insights AI Adoption Survey · EY Global Financial Services · FinTech Global · BigGo Finance · SiliconANGLE · Oracle Newsroom · MarketingProfs AI Update · Kersai April 2026 · TechCrunch · crescendo.ai</div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('chart1'),{
+  type:'bar',
+  data:{
+    labels:['Health systems\nusing AI','Consumers using AI\nfor investing','Enterprises with\nAI agents deployed'],
+    datasets:[
+      {label:'2025',data:[59,30,40],backgroundColor:'#B4B2A9',borderRadius:5,barPercentage:0.36,categoryPercentage:0.72},
+      {label:'2026',data:[75,50,79],backgroundColor:'#534AB7',borderRadius:5,barPercentage:0.36,categoryPercentage:0.72}
+    ]
+  },
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        callbacks:{
+          title:items=>items[0].label.replace('\n',' '),
+          label:ctx=>ctx.dataset.label+': '+ctx.raw+'%'
+        }
+      }
+    },
+    scales:{
+      x:{
+        grid:{display:false},
+        ticks:{font:{size:12},color:'#888780',maxRotation:0}
+      },
+      y:{
+        min:0,max:100,
+        grid:{color:'rgba(136,135,128,0.12)'},
+        border:{dash:[4,4]},
+        ticks:{font:{size:12},color:'#888780',callback:v=>v+'%'}
+      }
+    }
+  }
+});
+</script>
